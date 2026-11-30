@@ -842,6 +842,15 @@ header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigat
 	max-width: 650px;
 }
 
+/* ======================== START OF CONTENT IMAGE MAX-WIDTH ======================== */
+/* Images in post content never wider than their column (e.g. 800px sponsor logo pushed
+   the sponsor page to 830px on mobile). !important beats the Global Styles 850px rule. 2026-11 */
+.wp-block-post-content img {
+	max-width: 100% !important;
+	height: auto;
+}
+/* ======================== END OF CONTENT IMAGE MAX-WIDTH ======================== */
+
 .home-purchase-tix-button a:hover {
 	border: 2px solid var(--wp--preset--color--custom-trinidad-100) !important;
 	color: #000000 !important;
@@ -1405,6 +1414,8 @@ footer .wca-sponsors {
 		width: calc((100% - 1rem) / 2);      /* 2 per row */
 	}
 
+	/* tiers told apart by width (gold 2 per row, the rest 3) and by a clear
+	   step in card height. 2026-11 */
 	.wca-sponsors li.wcb_sponsor_level-premium,
 	.wca-sponsors li.wcb_sponsor_level-business,
 	.wca-sponsors li.wcb_sponsor_level-media-sponsors {
@@ -1417,15 +1428,26 @@ footer .wca-sponsors {
 	}
 
 	.wca-sponsors li.wcb_sponsor_level-premium .wp-block-post-featured-image {
-		height: 120px;
+		height: 95px;
 	}
 
 	.wca-sponsors li.wcb_sponsor_level-business .wp-block-post-featured-image {
-		height: 105px;
+		height: 70px;
 	}
 
 	.wca-sponsors li.wcb_sponsor_level-media-sponsors .wp-block-post-featured-image {
-		height: 80px;
+		height: 60px;
+	}
+
+	/* less padding around the logo so it fills more of the small card */
+	.wca-sponsors .wp-block-post-featured-image img {
+		padding: .5rem;
+	}
+
+	/* each tier's Query carries .wca-sponsors, so the 5rem above was added under
+	   every tier heading; much less on mobile */
+	footer .wca-sponsors {
+		padding-top: 1.25rem !important;
 	}
 }
 /* ======================== END OF HOME SPONSORS SECTION ======================== */
