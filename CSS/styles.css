@@ -2473,9 +2473,10 @@ body.page-slug-en .wp-block-navigation__container.lang-en {
    id/slug. Responsive: 5 per row on desktop → 3 per row on tablet (3+2) → 2 per row on
    mobile (2+2+1); the shorter last row centres because the grid is centre-justified.
    Icons are placeholders (emoji) until the real white line-icons are supplied. */
+/* ======================== START OF COMMUNITY GRID ======================== */
 .community-grid {
 	display: flex;
-	gap: 60px;                     /* Figma 2026-10 */
+	gap: clamp(20px, 3vw, 60px) !important;   /* Figma 60px on wide screens; 2026-12 tighter on laptops so 5 fit in one row */
 	max-width: none !important;    /* 2026-10: the card row breaks out of the content container (title stays in it) */
 }
 /* Higher specificity than WP core's `.wp-block-columns.is-not-stacked-on-mobile
@@ -2488,6 +2489,9 @@ body.page-slug-en .wp-block-navigation__container.lang-en {
    it so the title isn't cramped against the cards (per design). */
 .community-section .wp-block-heading {
 	color: #0d266b !important;     /* 2026-10: navy title per Figma (darker than the cards) */
+	/* 2026-12: same size/weight as the "Latest news" title (set inline on that block) */
+	font-size: clamp(28.836px, 1.802rem + ((1vw - 3.2px) * 1.96), 50px) !important;
+	font-weight: 800 !important;
 	text-align: left;
 	margin-top: 0;
 	margin-bottom: 100px;          /* Figma 2026-10 */
@@ -2501,12 +2505,27 @@ body.page-slug-en .wp-block-navigation__container.lang-en {
 	margin-top: 0 !important;      /* no extra block gap on top of the title's 100px */
 }
 .community-grid > .wp-block-column {
-	/* !important beats WP core's `.wp-block-column { flex:1 1 0 }`. grow:0 + shrink:0 so
-	   the cards keep their size and WRAP into rows (they don't shrink to cram into one),
-	   and a shorter last row simply centres.
-	   2026-10: fixed 280px square on every screen (Figma) — the row just wraps;
-	   no per-breakpoint column maths. */
-	flex: 0 0 280px !important;
+	/* !important beats WP core's `.wp-block-column { flex:1 1 0 }`.
+	   2026-12: was a fixed 280px square, so on laptops (about 1366px) the 5 cards broke
+	   into 3+2 / 4+1. Now the width follows the viewport, never a lone card in a row:
+	   1200px and up: 5 in one row (16vw, 280px Figma max);
+	   680-1199px: 3+2 (26vw, 4 never fit); under 680px: one 280px column.
+	   Label size and side padding follow the card width in each range so the longest
+	   word ("Συμμετέχοντες", about 9.5x the font size) stays inside the card. */
+	flex: 0 0 clamp(160px, 16vw, 280px) !important;
+}
+@media (min-width: 680px) and (max-width: 1199px) {
+	.community-grid > .wp-block-column {
+		flex-basis: min(26vw, 280px) !important;
+	}
+}
+@media (max-width: 679px) {
+	/* grid, not flex-wrap: two 280px cards would fit side by side up to 679px (2+2+1) */
+	.wp-block-columns.community-grid {
+		display: grid !important;
+		grid-template-columns: 280px;
+		justify-content: center !important;
+	}
 }
 .community-card {
 	position: relative;            /* anchor for the whole-card link */
@@ -2541,15 +2560,17 @@ body.page-slug-en .wp-block-navigation__container.lang-en {
 /* label font (icon paragraph keeps its large size) */
 .community-card p:not(.has-x-large-font-size) {
 	line-height: 1;                /* Figma: 30px / 100% / 700 */
-	font-size: clamp(20px, 16.48px + 0.939vw, 30px);   /* fluid like the site's headings: 20px @375 → 30px @1440+ */
+	font-size: clamp(14px, 1.3vw, 23px);   /* 2026-12: follows the card width (see .community-grid > .wp-block-column); was 30px, which overflowed even the 280px card */
 	font-weight: 700;
 }
 /* Icons (2026-10): each card's icon is an Image block (white PNG from the media library,
    source files in images/community-*.png), so it is swapped in the editor with Replace —
    no code. CSS only fixes its size so every icon lines up the same. */
 .community-card {
-	gap: 36px;                     /* Figma: icon → label */
-	padding: 40px 24px !important; /* Figma inset; overrides the block's own padding so every card lines up */
+	/* Figma on the 280px card: gap 36px, inset 40px 24px, icon 92px. 2026-12: scaled with
+	   the viewport so the smaller laptop cards stay square. */
+	gap: clamp(16px, 2vw, 36px);
+	padding: clamp(20px, 2.2vw, 40px) clamp(12px, 1.2vw, 24px) !important; /* overrides the block's own padding so every card lines up */
 	flex-wrap: nowrap;             /* WP's flex layout wraps; a long label would jump into a 2nd column beside the icon */
 }
 .community-card .wp-block-image {
@@ -2559,9 +2580,33 @@ body.page-slug-en .wp-block-navigation__container.lang-en {
 .community-card .wp-block-image img {
 	display: block;
 	width: auto !important;        /* the block may carry a resized width/height inline */
-	height: 92px !important;       /* Figma: icon height on the 280px card */
+	height: clamp(48px, 5vw, 92px) !important;   /* Figma: 92px on the 280px card */
 	max-width: 100%;
 }
+/* 3+2 range: card is 26vw */
+@media (min-width: 680px) and (max-width: 1199px) {
+	.community-card {
+		padding-left: clamp(12px, 1.6vw, 16px) !important;
+		padding-right: clamp(12px, 1.6vw, 16px) !important;
+	}
+	.community-card p:not(.has-x-large-font-size) {
+		font-size: clamp(14px, 2vw, 24px);
+	}
+}
+/* under 680px the card is the full 280px again, so the Figma sizes come back */
+@media (max-width: 679px) {
+	.community-card {
+		gap: 36px;
+		padding: 40px 24px !important;
+	}
+	.community-card .wp-block-image img {
+		height: 92px !important;
+	}
+	.community-card p:not(.has-x-large-font-size) {
+		font-size: 20px;
+	}
+}
+/* ======================== END OF COMMUNITY GRID ======================== */
 /*--- Early-bird sponsor top bar ---*/
 /* Add class `wca-topbar` to the sticky header Group block (Advanced → Additional CSS class). */
 .wca-topbar {
