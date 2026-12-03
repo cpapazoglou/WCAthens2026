@@ -3246,10 +3246,6 @@ body:has(.wp-block-wordcamp-schedule) {
 	margin: 0;
 }
 
-.wp-block-wordcamp-schedule .wordcamp-schedule__session-speakers dd + dd::before {
-	content: ", ";
-}
-
 /* speakers: 15 semibold, line 24, blue (design 16, smaller per client 2026-11) */
 .wp-block-wordcamp-schedule .wordcamp-schedule__session-speakers a {
 	font-size: .9375rem;
