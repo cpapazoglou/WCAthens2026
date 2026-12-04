@@ -2995,6 +2995,28 @@ body:has(.wp-block-wordcamp-schedule) {
 	margin: 0 !important;
 }
 
+/* speaker bios can hold a code block that uses a preset colour this site lacks
+   (has-custom-color-2-background-color → no background, white text on white).
+   Give code blocks in the bio their own dark background + light text, wrap on small screens. 2026-12 */
+.wca-speaker-single .wp-block-code {
+	background-color: #0d266b !important;
+	color: #fff !important;
+	padding: clamp(1rem, 2.5vw, 1.75rem) !important;
+	overflow-x: auto;
+}
+
+.wca-speaker-single .wp-block-code code {
+	color: inherit;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* social icons in the bio: air above (bio blocks otherwise stack with no gap) */
+.wca-speaker-single .wp-block-post-content > .wp-block-social-links {
+	margin-top: clamp(1rem, 2.5vw, 1.75rem) !important;
+	gap: .75rem !important;
+}
+
 @media (max-width: 767px) {
 	.wca-speaker-card {
 		flex-direction: column;
